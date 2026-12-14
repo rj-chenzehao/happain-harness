@@ -1,0 +1,3 @@
+- insert:
+    - id: conversation-input-dock-templates
+      name: '@local/dsh-conversation-input-dock'

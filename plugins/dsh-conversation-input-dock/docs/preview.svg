@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="300" viewBox="0 0 640 300" role="img" aria-label="Template buttons above the composer">
+  <!-- Three template chips inset from the composer-card edge, above a dark composer card holding a filled form. -->
+  <rect x="92" y="62" width="152" height="28" rx="12" fill="#23262c" stroke="#343a44" stroke-width="2"/>
+  <rect x="110" y="72" width="116" height="8" rx="4" fill="#4a5160"/>
+  <rect x="252" y="62" width="152" height="28" rx="12" fill="#23262c" stroke="#343a44" stroke-width="2"/>
+  <rect x="270" y="72" width="116" height="8" rx="4" fill="#4a5160"/>
+  <rect x="412" y="62" width="152" height="28" rx="12" fill="#23262c" stroke="#343a44" stroke-width="2"/>
+  <rect x="430" y="72" width="116" height="8" rx="4" fill="#4a5160"/>
+
+  <rect x="64" y="118" width="512" height="132" rx="22" fill="#1a1d22" stroke="#31363f" stroke-width="2"/>
+  <rect x="92" y="150" width="150" height="10" rx="5" fill="#4a5160"/>
+  <rect x="92" y="176" width="420" height="8" rx="4" fill="#333944"/>
+  <rect x="92" y="198" width="360" height="8" rx="4" fill="#333944"/>
+  <rect x="92" y="220" width="250" height="8" rx="4" fill="#333944"/>
+  <circle cx="536" cy="214" r="14" fill="#3f6ff0"/>
+</svg>

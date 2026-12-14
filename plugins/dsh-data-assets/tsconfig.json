@@ -1,0 +1,13 @@
+{
+  "extends": "../../tsconfig.base.client.json",
+  "compilerOptions": {
+    "composite": false,
+    "incremental": false,
+    "noEmit": true,
+    "paths": {
+      "@deepseek-ai/cordis": ["../../vendor/cordis/lib/types/index.d.ts"],
+      "@deepseek-ai/dsh-client-*/client": ["../../packages/client/*/lib/types/client/index.d.ts"]
+    }
+  },
+  "include": ["src"]
+}

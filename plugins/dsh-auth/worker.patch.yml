@@ -1,0 +1,68 @@
+- id: webserver
+  disabled: true
+- id: authentication-token
+  disabled: true
+- id: remote-connection
+  disabled: true
+- id: hmr
+  disabled: true
+- id: plugin-manager
+  disabled: true
+- id: ui-plugin-manager
+  disabled: true
+- id: terminal-controller
+  disabled: true
+- id: ui-sidebar-terminal
+  disabled: true
+- id: workspace-files
+  disabled: true
+- id: agent-preset-registry
+  config:
+    default: chat
+- id: deepseek-account
+  disabled: true
+- id: deepseek-auth
+  disabled: true
+- id: deepseek-chat-import
+  disabled: true
+- id: llm-deepseek
+  disabled: true
+- id: llm-deepseek-account
+  disabled: true
+- id: ui-settings-account
+  disabled: true
+- id: web-search-deepseek
+  disabled: true
+- id: web-deepseek-api
+  disabled: true
+- id: ui-deliverables
+  disabled: true
+- id: creation-recommendations
+  disabled: true
+- id: plugin-recommendations
+  disabled: true
+- id: preset-standard
+  disabled: true
+- id: preset-ptc
+  disabled: true
+- id: preset-minimal
+  disabled: true
+- id: preset-cordis
+  disabled: true
+- id: preset-chat
+  config:
+    id: chat
+    order: 0
+    plugins:
+      - id: tool-skill
+        name: '@deepseek-ai/dsh-tool-skill'
+- insert:
+    - id: dsh-auth-worker-webserver
+      name: ./lib/index.js
+      config:
+        host: '127.0.0.1'
+        port: 0
+        compression: none
+    - id: dsh-auth-worker
+      name: ./lib/worker.js
+      inject: [connection, connection.authentication, remoteAccess, workspaceRegistry, webServer, appReady]

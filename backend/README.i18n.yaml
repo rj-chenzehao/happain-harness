@@ -1,0 +1,10 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write backend/README.md
+/happain-fastapi-backend:
+  en: fe81fbaa935d0311
+  zh: a14d0df3ab8b3b1b
+/happain-fastapi-backend/run-locally:
+  en: 9dd8ba65dd5c76ed
+  zh: d7dd3b875bae1769

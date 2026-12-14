@@ -1,0 +1,8 @@
+- insert:
+    - id: dsh-workflow
+      name: ./lib/worker.js
+      inject: [dshAuthIdentity, dshAuthIam, dshAuthSharedWorkflow, webServer, agents, tools, llm, agentPresets]
+      config:
+        files: !!js process.env.DSH_WORKFLOW_FILES
+        businessTools: !!js JSON.parse(process.env.DSH_WORKFLOW_BUSINESS_TOOLS ?? '[]')
+        timeoutMs: !!js Number(process.env.DSH_WORKFLOW_TASK_TIMEOUT_MS ?? 120000)

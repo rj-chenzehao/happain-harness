@@ -1,0 +1,10 @@
+@layer theme, utilities;
+@import 'tailwindcss/theme.css' layer(theme) prefix(dshassets);
+@import 'tailwindcss/utilities.css' layer(utilities) source(none) prefix(dshassets);
+@source './card.tsx';
+
+@theme inline {
+  --color-card: var(--dsw-alias-bg-layer-1);
+  --color-card-foreground: var(--dsw-alias-label-primary);
+  --radius-xl: var(--dsw-radius-xl);
+}

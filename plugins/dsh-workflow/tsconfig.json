@@ -1,0 +1,19 @@
+{
+  "extends": "../../tsconfig.base.client.json",
+  "compilerOptions": {
+    "composite": false, "incremental": false, "noEmit": true,
+    "types": ["node"],
+    "paths": {
+      "@deepseek-ai/cordis": ["../../vendor/cordis/lib/types/index.d.ts"],
+      "@deepseek-ai/dsh-client-*/client": ["../../packages/client/*/lib/types/client/index.d.ts"],
+      "@deepseek-ai/dsh-host-webserver": ["../../packages/host/webserver/lib/types/index.d.ts"],
+      "@deepseek-ai/dsh-agent": ["../../packages/core/agent/lib/types/index.d.ts"],
+      "@deepseek-ai/dsh-agent-preset-registry": ["../../packages/preset/agent-preset-registry/lib/types/index.d.ts"],
+      "@deepseek-ai/dsh-llm": ["../../packages/llm/llm/lib/types/index.d.ts"],
+      "@deepseek-ai/dsh-session": ["../../packages/core/session/lib/types/index.d.ts"],
+      "@deepseek-ai/dsh-tools": ["../../packages/core/tools/lib/types/index.d.ts"],
+      "@deepseek-ai/dsh-error": ["../../packages/util/error/lib/types/index.d.ts"]
+    }
+  },
+  "include": ["src"]
+}

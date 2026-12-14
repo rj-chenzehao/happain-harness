@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Composer templates",
+    "description": "Adds template A, B, and C buttons above the message composer. Each button replaces the current session draft with a preset structured form: A is a requirements table in Markdown, B a task ticket in JSON, and C an acceptance checklist in Markdown. When the draft already holds text, the first click only asks for confirmation and the second applies the template. The filled draft stays editable, so you can complete the fields and send it as usual.",
+    "detail": "docs/DETAIL.md"
+  }
+}
