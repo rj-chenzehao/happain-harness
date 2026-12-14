@@ -1,0 +1,16 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write plugins/dsh-workflow/README.md
+/happain-shared-workflows:
+  en: 60c4fd28316e0965
+  zh: f2edfba4275fb602
+/happain-shared-workflows/enable-the-plugin:
+  en: 00f435921643be65
+  zh: 9e9c3dff991f875d
+/happain-shared-workflows/business-tools-and-agents:
+  en: df062dc6232c9fc0
+  zh: 982f8b8f31ff3e55
+/happain-shared-workflows/manage-runs:
+  en: 0485253c74f817ec
+  zh: ee7c975b6161a334

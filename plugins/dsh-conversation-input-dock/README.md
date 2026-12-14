@@ -1,5 +1,7 @@
 # Composer templates
 
+English | [中文](README.zh.md)
+
 A standalone DeepSeek Harness bundle that adds a small row of template buttons to
 the composer. It is a pure Client plugin: no Host behavior, no external npm
 dependencies, and no changes to the Harness source checkout.

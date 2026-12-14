@@ -1,0 +1,22 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write plugins/dsh-conversation-input-dock/README.md
+/composer-templates:
+  en: f62ce805aab15ed7
+  zh: 98e51fee76d54ef7
+/composer-templates/what-it-does:
+  en: 0930c1f3617df721
+  zh: ec9744ceafde3c53
+/composer-templates/how-it-works:
+  en: cb1d7aedb7777ed5
+  zh: 7156d6ad25948258
+/composer-templates/install:
+  en: 330bebc783490dab
+  zh: 3adaa55db0cffe5a
+/composer-templates/verify:
+  en: 4f55922c39cf5b66
+  zh: 86f76b93506412c0
+/composer-templates/limitations:
+  en: 3525b9eaac3cce1f
+  zh: 8124a1a7bff6ba05
