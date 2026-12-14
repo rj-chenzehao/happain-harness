@@ -13,16 +13,16 @@ interface DocumentsDirectoryInternals {
 }
 
 /**
- * Validate a configured or OS-returned Documents path without resolving it against cwd.
+ * Validate a Host directory path without resolving it against cwd.
  * @param directory - fully qualified directory spelling.
  * @param platform - Host platform.
  * @returns the normalized directory.
  */
-export function validateDocumentsDirectory(directory: string, platform: NodeJS.Platform = process.platform): string {
+export function validateHostDirectory(directory: string, platform: NodeJS.Platform = process.platform): string {
   const paths = platform === 'win32' ? win32 : posix
   const root = paths.parse(directory).root
   if (!paths.isAbsolute(directory) || (platform === 'win32' && (root === '\\' || root === '/'))) {
-    throw new Error(`Documents directory must be fully qualified: '${directory}'`)
+    throw new Error(`Directory must be fully qualified: '${directory}'`)
   }
   return paths.normalize(directory)
 }
@@ -72,7 +72,7 @@ export async function defaultWorkspaceDirectory(
       throw new Error('system Documents directory is unavailable')
     }
   }
-  directory = validateDocumentsDirectory(directory, platform)
+  directory = validateHostDirectory(directory, platform)
   signal.throwIfAborted()
   return paths.join(directory, 'deepseek-harness', DEFAULT_WORKSPACE_DIRECTORY)
 }

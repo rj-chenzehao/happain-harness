@@ -56,7 +56,7 @@ function deferred<T>(): Deferred<T> {
   return { promise, resolve }
 }
 
-async function harness(options: { systemDocuments?: boolean } = {}) {
+async function harness(options: { systemDocuments?: boolean; exactWorkspace?: boolean } = {}) {
   const root = realpathSync.native(mkdtempSync(join(tmpdir(), 'dsh-workspace-controller-')))
   tempDirs.push(root)
   const ctx = new Context()
@@ -77,7 +77,10 @@ async function harness(options: { systemDocuments?: boolean } = {}) {
     resources: { register: vi.fn(() => dispose) },
   } as never)
   new RemoteAccessService(ctx)
-  const controller = new WorkspaceController(ctx, options.systemDocuments === true ? {} : { documentsDirectory: root })
+  const controller = new WorkspaceController(ctx, {
+    ...options.systemDocuments === true ? {} : { documentsDirectory: root },
+    ...options.exactWorkspace === true ? { defaultWorkspacePath: join(root, 'workspace') } : {},
+  })
   return { controller, ctx, root, storageDomain }
 }
 
@@ -623,6 +626,14 @@ describe('WorkspaceController follow', () => {
 })
 
 describe('first-use Remote', () => {
+  it('creates the workspace at the configured complete path', async () => {
+    const { controller, root } = await harness({ exactWorkspace: true })
+    const path = join(root, 'workspace')
+    await expect(controller.initializeDefault(new AbortController().signal))
+      .resolves.toMatchObject({ workspace: { path, title: 'workspace' } })
+    expect(existsSync(path)).toBe(true)
+  })
+
   it('reuses an initialized Workspace without looking up system Documents', async () => {
     const { controller, ctx, root } = await harness({ systemDocuments: true })
     const workspace = await ctx.workspaceRegistry.initializeDefault(async () => root)

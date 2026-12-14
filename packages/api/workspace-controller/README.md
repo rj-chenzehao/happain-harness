@@ -31,7 +31,7 @@ The Client entry provides `ClientWorkspaceModel` and `createWorkspaceStateStream
 <a id="first-use-workspace"></a>
 ### First-use Workspace
 
-`workspace.initializeDefault()` returns the durable default Workspace; the Client service exposes it as `workspaces.initializeDefault(signal?)`. It takes no request: the Host owns the fixed `default-workspace` directory name, and the registry derives the initial title from that same segment, so one installation keeps one on-disk path and one stored title in every language. The Host places the directory under its account's `<Documents>/deepseek-harness`, including on remote Web hosts. OS filename restrictions apply. Linux system lookup requires `xdg-user-dir` with an enabled Documents directory; hosts without it must configure `documentsDirectory` or use the folder picker.
+`workspace.initializeDefault()` returns the durable default Workspace. The Client service exposes it as `workspaces.initializeDefault(signal?)`. The Host uses the configured first-use path or derives it as `<Documents>/deepseek-harness/default-workspace` under the Host account. The registry uses the directory name as the initial title. Linux system lookup requires `xdg-user-dir` and an enabled Documents directory.
 
 The [Workspace registry](../../workspace/workspace/README.md#first-use-workspace) owns eligibility, directory creation, and durable initialization. An existing default Workspace is returned without another Documents lookup and is never renamed or relocated. Ineligible first use returns `undefined`, so startup can leave directory selection to the user. Lookup and creation failures use standard Remote error handling. Initialization creates no Session and sends no message.
 
@@ -39,6 +39,7 @@ The [Workspace registry](../../workspace/workspace/README.md#first-use-workspace
 
 | Configuration | Default | Purpose |
 | --- | --- | --- |
+| `defaultWorkspacePath` | Derived from Documents | Fully qualified first-use Workspace path. Takes precedence over `documentsDirectory`. |
 | `documentsDirectory` | System Documents directory | Fully qualified Host directory override |
 | `documentsLookupTimeoutMs` | `10000` | Positive maximum duration of OS directory lookup, in milliseconds |
 

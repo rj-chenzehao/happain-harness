@@ -361,6 +361,8 @@ export interface Config {
 ```ts config-catalog
 /** First-use directory policy for the Host account. */
 export interface Config {
+  /** Fully qualified first-use Workspace path. Takes precedence over the Documents directory. */
+  defaultWorkspacePath?: string
   /** Override the system Documents directory with a fully qualified path. */
   documentsDirectory?: string
   /** Maximum duration of the operating system's Documents lookup. */

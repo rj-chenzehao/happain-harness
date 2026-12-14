@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest'
 import type { NativeCommandRunner } from '@deepseek-ai/dsh-native-command'
-import { defaultWorkspaceDirectory, validateDocumentsDirectory } from '../src/default-directory.ts'
+import { defaultWorkspaceDirectory, validateHostDirectory } from '../src/default-directory.ts'
 
 describe('system Documents directory', () => {
   it.each([
@@ -38,11 +38,11 @@ describe('system Documents directory', () => {
   })
 
   it.each(['relative', 'C:relative', '\\rooted'])('rejects a Windows path without a fully qualified root: %s', (path) => {
-    expect(() => validateDocumentsDirectory(path, 'win32')).toThrow('fully qualified')
+    expect(() => validateHostDirectory(path, 'win32')).toThrow('fully qualified')
   })
 
   it('accepts redirected UNC Documents directories', () => {
-    expect(validateDocumentsDirectory('\\\\server\\share\\Documents', 'win32')).toBe('\\\\server\\share\\Documents')
-    expect(() => validateDocumentsDirectory('relative', 'linux')).toThrow('fully qualified')
+    expect(validateHostDirectory('\\\\server\\share\\Documents', 'win32')).toBe('\\\\server\\share\\Documents')
+    expect(() => validateHostDirectory('relative', 'linux')).toThrow('fully qualified')
   })
 })
